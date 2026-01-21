@@ -1,11 +1,12 @@
 <?php
 
-use App\Http\Middleware\HandleAppearance;
-use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Configuration\{Exceptions, Middleware};
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
+use Illuminate\Http\Request;
+use App\Http\Middleware\{HandleAppearance, HandleInertiaRequests};
+use App\Services\Exceptions\ValidationException;
+use Inertia\Inertia;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -23,5 +24,12 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Handle custom ValidationException for Inertia.js
+        $exceptions->render(function (ValidationException $e, Request $request) {
+            if ($request->header('X-Inertia')) {
+                return back()
+                    ->withErrors($e->errors(), $e->errorBag)
+                    ->withInput($request->except('password'));
+            }
+        });
     })->create();

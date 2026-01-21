@@ -16,17 +16,17 @@ defineProps<{
 }>();
 
 const defineDescription = (server?) => {
-    return (server ? 'You are in ' + server + ' server' : 'Enter your username and password below to log in');
+    return server ? 'You are in ' + server + ' server' : 'Enter your username and password below to log in';
 };
 
 const defineDescriptionClass = (server?) => {
-    return (server ? 'text-red-500' : '');
+    return server ? 'text-red-500' : '';
 };
 
 const form = useForm({
-    username: 'ud-test25@dyned.com',    // TODO: Use empty username
-    password: 'password',               // TODO: Use empty password
-    timezone: moment.tz.guess()
+    username: 'ud-test25@dyned.com', // TODO: Use empty username
+    password: 'password', // TODO: Use empty password
+    timezone: moment.tz.guess(),
 });
 
 const submit = () => {
@@ -52,15 +52,7 @@ const submit = () => {
             <div class="grid gap-6">
                 <div class="grid gap-2">
                     <Label for="username">Username</Label>
-                    <Input
-                        id="username"
-                        type="text"
-                        required
-                        autofocus
-                        :tabindex="1"
-                        v-model="form.username"
-                        placeholder="Your username"
-                    />
+                    <Input id="username" type="text" required autofocus :tabindex="1" v-model="form.username" placeholder="Your username" />
                     <InputError :message="form.errors.username" />
                 </div>
 
@@ -71,14 +63,7 @@ const submit = () => {
                             Forgot password?
                         </TextLink>
                     </div>
-                    <Input
-                        id="password"
-                        type="password"
-                        required
-                        :tabindex="2"
-                        v-model="form.password"
-                        placeholder="Password"
-                    />
+                    <Input id="password" type="password" required :tabindex="2" v-model="form.password" placeholder="Password" />
                     <InputError :message="form.errors.password" />
                 </div>
 
